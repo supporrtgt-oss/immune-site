@@ -1,0 +1,1417 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Тренажёр - immune</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .mode-tabs {
+        display: flex;
+        gap: 6px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 5px;
+        border-radius: 999px;
+        margin-bottom: 18px;
+      }
+      .mode-tab {
+        flex: 1;
+        padding: 11px 10px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #a1a1aa;
+        transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .mode-tab.active {
+        background: #fff;
+        color: #000;
+      }
+      .mode-tab:hover {
+        color: #fff;
+      }
+      .mode-tab.active:hover {
+        color: #000;
+      }
+      .mode-panel {
+        display: none;
+        animation: fade 0.5s ease both;
+      }
+      .mode-panel.active {
+        display: block;
+      }
+      .mode-panel {
+        padding-bottom: 32px;
+      }
+      .operator-wrap {
+        position: relative;
+      }
+      .operator-panel {
+        background: #fff;
+        color: #000;
+        border-radius: 22px;
+        padding: 24px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      }
+      .operator-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #eee;
+      }
+      .operator-logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: #000;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        font-size: 18px;
+      }
+      .operator-panel label {
+        font-size: 12px;
+        font-weight: 700;
+        color: #666;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        display: block;
+        margin-top: 16px;
+      }
+      .operator-panel input {
+        width: 100%;
+        margin-top: 8px;
+        background: #f5f5f5;
+        border: 1px solid #e5e5e5;
+        border-radius: 12px;
+        padding: 14px 16px;
+        font-size: 15px;
+        color: #000;
+        outline: none;
+      }
+      .operator-panel input:focus {
+        border-color: #000;
+        box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.06);
+      }
+      .operator-panel .btn {
+        width: 100%;
+        margin-top: 18px;
+        background: #000;
+        color: #fff;
+      }
+      .cloud {
+        position: absolute;
+        left: 50%;
+        top: calc(100% + 14px);
+        transform: translateX(-50%) translateY(12px);
+        width: 340px;
+        max-width: 92vw;
+        background: #fff;
+        color: #000;
+        border-radius: 22px;
+        padding: 18px 20px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+        z-index: 20;
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity 0.5s ease,
+          transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .cloud.show {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateX(-50%) translateY(0);
+      }
+      .cloud:before {
+        content: '';
+        position: absolute;
+        top: -7px;
+        left: 50%;
+        margin-left: -8px;
+        width: 16px;
+        height: 16px;
+        background: #fff;
+        transform: rotate(45deg);
+        border-radius: 4px;
+      }
+      .cloud b {
+        font-size: 15px;
+        line-height: 1.4;
+        display: block;
+      }
+      .cloud p {
+        font-size: 14px;
+        line-height: 1.6;
+        color: #555;
+        margin-top: 6px;
+      }
+      .cloud .cloud-tag {
+        display: inline-block;
+        background: #ffeef0;
+        color: #c00;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        padding: 5px 8px;
+        border-radius: 999px;
+        margin-bottom: 10px;
+      }
+      .cloud .btn {
+        margin-top: 12px;
+        padding: 10px 14px;
+        font-size: 13px;
+      }
+      .operator-wrap .cloud {
+        position: relative;
+        left: auto;
+        top: auto;
+        transform: translateY(10px);
+        width: 100%;
+        max-width: 100%;
+        margin: 16px 0 0;
+        opacity: 0;
+        max-height: 0;
+        overflow: hidden;
+        padding-top: 0;
+        padding-bottom: 0;
+      }
+      .operator-wrap .cloud.show {
+        opacity: 1;
+        max-height: 300px;
+        padding-top: 18px;
+        padding-bottom: 18px;
+        transform: translateY(0);
+      }
+      .phone {
+        width: 370px;
+        max-width: 100%;
+        margin: 0 auto;
+        background: #000;
+        border: 6px solid #1c1c1e;
+        border-radius: 54px;
+        padding: 10px;
+        box-shadow:
+          0 30px 80px rgba(0, 0, 0, 0.6),
+          inset 0 0 0 1px #333;
+        position: relative;
+      }
+      .phone-screen {
+        background: #f2f2f7;
+        border-radius: 44px;
+        overflow: hidden;
+        min-height: 580px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        color: #000;
+      }
+      .phone-notch {
+        position: absolute;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 112px;
+        height: 28px;
+        background: #000;
+        border-radius: 999px;
+        z-index: 10;
+      }
+      .phone-status {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 28px 8px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #000;
+      }
+      .phone-status small {
+        font-weight: 500;
+        color: #666;
+      }
+      .phone-body {
+        flex: 1;
+        position: relative;
+        overflow: hidden;
+      }
+      .phone-view {
+        position: absolute;
+        inset: 0;
+        padding: 6px 10px 14px;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateX(22px) scale(0.985);
+        transition:
+          opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        overflow-y: auto;
+      }
+      .phone-view.active {
+        opacity: 1;
+        pointer-events: auto;
+        transform: none;
+      }
+      .phone-notif {
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        padding: 12px;
+        display: flex;
+        gap: 12px;
+        cursor: pointer;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .phone-notif.hide {
+        opacity: 0;
+        transform: translateY(-14px);
+        pointer-events: none;
+      }
+      .notif-icon {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        border-radius: 10px;
+        background: #000;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        font-size: 14px;
+      }
+      .phone-sms {
+        margin-top: 12px;
+        background: #fff;
+        border-radius: 20px;
+        padding: 14px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        animation: rise 0.6s ease both;
+      }
+      .sms-bubble {
+        background: #e9e9eb;
+        border-radius: 18px 18px 18px 4px;
+        padding: 12px 14px;
+        font-size: 14px;
+        line-height: 1.55;
+      }
+      .sms-link {
+        display: block;
+        margin-top: 12px;
+        background: #000;
+        color: #fff;
+        text-align: center;
+        padding: 13px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      .phone-hint {
+        font-size: 12px;
+        color: #8e8e93;
+        text-align: center;
+        margin-top: 12px;
+      }
+      .phone-home {
+        width: 120px;
+        height: 5px;
+        background: #1c1c1e;
+        border-radius: 999px;
+        margin: 10px auto 4px;
+      }
+      .browser-bar {
+        background: #fff;
+        border-radius: 14px;
+        padding: 10px 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+        font-size: 13px;
+      }
+      .browser-bar b {
+        font-weight: 700;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .browser-bar span {
+        color: #34a853;
+        font-size: 12px;
+      }
+      .google-box {
+        background: #fff;
+        border-radius: 20px;
+        padding: 18px;
+        margin-top: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      }
+      .google-logo {
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        text-align: center;
+      }
+      .google-logo span {
+        color: #4285f4;
+      }
+      .google-logo span:nth-child(2) {
+        color: #ea4335;
+      }
+      .google-logo span:nth-child(3) {
+        color: #fbbc05;
+      }
+      .google-logo span:nth-child(4) {
+        color: #4285f4;
+      }
+      .google-logo span:nth-child(5) {
+        color: #34a853;
+      }
+      .google-logo span:nth-child(6) {
+        color: #ea4335;
+      }
+      .google-search {
+        margin-top: 14px;
+        border: 1px solid #e5e5e5;
+        border-radius: 999px;
+        padding: 12px 16px;
+        font-size: 14px;
+        color: #000;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .google-result {
+        margin-top: 14px;
+        border: 1px solid #e5e5e5;
+        border-radius: 14px;
+        padding: 13px;
+        cursor: pointer;
+        transition: all 0.4s ease;
+      }
+      .google-result:hover {
+        border-color: #000;
+        transform: translateY(-1px);
+      }
+      .google-result small {
+        color: #006621;
+        font-size: 12px;
+      }
+      .google-result b {
+        font-size: 14px;
+        color: #1a0dab;
+        display: block;
+        margin-top: 2px;
+      }
+      .google-result p {
+        font-size: 12px;
+        color: #555;
+        margin-top: 4px;
+        line-height: 1.5;
+      }
+      .bank-form {
+        background: #fff;
+        border-radius: 20px;
+        padding: 16px;
+        margin-top: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      }
+      .sim-badge {
+        background: #fff3cd;
+        color: #7a5a00;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-align: center;
+        padding: 8px 10px;
+        border-radius: 10px;
+        line-height: 1.4;
+      }
+      .bank-form label {
+        font-size: 11px;
+        font-weight: 800;
+        color: #666;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        display: block;
+        margin-top: 14px;
+      }
+      .bank-form input {
+        width: 100%;
+        margin-top: 6px;
+        background: #f5f5f5;
+        border: 1px solid #e5e5e5;
+        border-radius: 12px;
+        padding: 13px 14px;
+        font-size: 14px;
+        color: #000;
+        outline: none;
+      }
+      .bank-form input:focus {
+        border-color: #000;
+      }
+      .bank-form .btn {
+        width: 100%;
+        margin-top: 16px;
+        background: #000;
+        color: #fff;
+        padding: 13px;
+        border-radius: 12px;
+        font-weight: 700;
+      }
+      .success-box {
+        background: #fff;
+        border-radius: 20px;
+        padding: 26px 16px;
+        margin-top: 12px;
+        text-align: center;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+        animation: rise 0.6s ease both;
+      }
+      .check-circle {
+        width: 74px;
+        height: 74px;
+        border-radius: 50%;
+        background: #00c853;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        animation: pop 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0.4);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      .check-circle svg {
+        width: 36px;
+        height: 36px;
+      }
+      .spam-item {
+        background: #fff;
+        border-radius: 18px;
+        padding: 13px;
+        margin-bottom: 10px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        display: flex;
+        gap: 10px;
+      }
+      .spam-item .notif-icon {
+        background: #c00;
+      }
+      .final-box {
+        background: #000;
+        color: #fff;
+        border-radius: 22px;
+        padding: 22px 18px;
+        margin-top: 6px;
+        text-align: center;
+        animation: rise 0.7s ease both;
+        min-height: 440px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .final-box h3 {
+        font-size: 22px;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+      }
+      .final-box p {
+        font-size: 13px;
+        line-height: 1.6;
+        color: #b3b3b3;
+        margin-top: 10px;
+      }
+      .final-list {
+        text-align: left;
+        background: #1a1a1a;
+        border-radius: 14px;
+        padding: 14px;
+        margin-top: 16px;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      .final-list b {
+        color: #fff;
+      }
+      .final-box .btn {
+        margin-top: 16px;
+        background: #fff;
+        color: #000;
+        padding: 13px;
+        border-radius: 999px;
+        font-weight: 700;
+        width: 100%;
+      }
+      .burger {
+        display: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        line-height: 1;
+        color: #fff;
+      }
+      .mobile-menu {
+        display: none;
+      }
+      .bottom-nav {
+        display: none;
+      }
+      @media (max-width: 860px) {
+        .burger {
+          display: flex;
+        }
+        nav {
+          display: none;
+        }
+        .topbar-in {
+          height: 60px;
+        }
+        .mobile-menu {
+          display: flex;
+          position: fixed;
+          top: 64px;
+          left: 12px;
+          right: 12px;
+          z-index: 80;
+          background: rgba(12, 12, 12, 0.96);
+          backdrop-filter: blur(20px);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 20px;
+          padding: 12px;
+          flex-direction: column;
+          gap: 6px;
+          opacity: 0;
+          pointer-events: none;
+          transform: translateY(-10px) scale(0.98);
+          transition:
+            opacity 0.45s ease,
+            transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .mobile-menu.show {
+          opacity: 1;
+          pointer-events: auto;
+          transform: none;
+        }
+        .mobile-menu a {
+          padding: 14px 16px;
+          border-radius: 14px;
+          background: #171717;
+          font-weight: 600;
+          font-size: 15px;
+          color: #fff;
+        }
+        .mobile-menu a.active {
+          background: #fff;
+          color: #000;
+        }
+        .bottom-nav {
+          display: flex;
+          position: fixed;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          z-index: 70;
+          background: rgba(8, 8, 8, 0.88);
+          backdrop-filter: blur(20px);
+          border-top: 1px solid rgba(255, 255, 255, 0.1);
+          padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+          justify-content: space-around;
+        }
+        .bottom-nav a {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 3px;
+          font-size: 11px;
+          font-weight: 600;
+          color: #a1a1aa;
+          padding: 6px 12px;
+          border-radius: 12px;
+          min-width: 76px;
+        }
+        .bottom-nav a.active {
+          color: #fff;
+          background: rgba(255, 255, 255, 0.08);
+        }
+        .bottom-nav a span {
+          font-size: 18px;
+        }
+        body {
+          padding-bottom: 64px;
+        }
+        .footer {
+          padding-bottom: 76px;
+        }
+        .phone {
+          width: 100%;
+        }
+        .mode-tabs {
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-pattern" aria-hidden="true">
+      <div class="bg-track">
+        <span>IMMUNE</span><span>PHISHING</span><span>CYBER</span><span>PASSWORD</span
+        ><span>SECURE</span><span>FAKE LINK</span><span>HACKER</span><span>IMMUNE</span
+        ><span>PHISHING</span><span>CYBER</span><span>PASSWORD</span><span>SECURE</span
+        ><span>FAKE LINK</span><span>HACKER</span><span>IMMUNE</span><span>PHISHING</span
+        ><span>CYBER</span><span>PASSWORD</span><span>SECURE</span><span>FAKE LINK</span
+        ><span>HACKER</span>
+      </div>
+      <div class="bg-track track2">
+        <span>CYBER</span><span>SECURE</span><span>IMMUNE</span><span>FAKE LINK</span
+        ><span>PHISHING</span><span>PASSWORD</span><span>HACKER</span><span>CYBER</span
+        ><span>SECURE</span><span>IMMUNE</span><span>FAKE LINK</span><span>PHISHING</span
+        ><span>PASSWORD</span><span>HACKER</span><span>CYBER</span><span>SECURE</span
+        ><span>IMMUNE</span><span>FAKE LINK</span><span>PHISHING</span><span>PASSWORD</span
+        ><span>HACKER</span>
+      </div>
+    </div>
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="logo" href="index.html">immune</a>
+        <nav>
+          <a href="index.html" data-i18n="nav_home">Главная</a>
+          <a href="detector.html" data-i18n="nav_detector">Детектор</a>
+          <a href="simulator.html" class="active" data-i18n="nav_trainer">Тренажёр</a>
+          <a href="password.html" data-i18n="nav_password">Пароли</a>
+          <a href="dashboard.html" data-i18n="nav_dashboard">Дашборд</a>
+          <a href="method.html" data-i18n="nav_research">Исследование</a>
+        </nav>
+        <div class="top-actions">
+          <div class="lang">
+            <button>AZ</button><button class="active">RU</button><button>EN</button>
+          </div>
+          <a class="btn btn-small" href="dashboard.html" data-i18n="nav_dashboard">Дашборд</a>
+          <button class="burger" id="burgerBtn">☰</button>
+        </div>
+      </div>
+    </header>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html" data-i18n="nav_home">Главная</a
+      ><a href="detector.html" data-i18n="nav_detector">Детектор</a
+      ><a href="simulator.html" class="active" data-i18n="nav_trainer">Тренажёр</a
+      ><a href="password.html" data-i18n="nav_password">Пароли</a
+      ><a href="dashboard.html" data-i18n="nav_dashboard">Дашборд</a
+      ><a href="method.html" data-i18n="nav_research">Исследование</a>
+    </div>
+    <main>
+      <section class="tool">
+        <div class="wrap" style="max-width: 760px">
+          <div class="mode-tabs">
+            <button class="mode-tab active" data-mode="emails" data-i18n="mode_emails">
+              Письма
+            </button>
+            <button class="mode-tab" data-mode="operator" data-i18n="mode_operator">
+              Оператор
+            </button>
+            <button class="mode-tab" data-mode="bank" data-i18n="mode_bank">Банк в телефоне</button>
+          </div>
+          <div id="modeEmails" class="mode-panel active">
+            <div id="startScreen" class="card" style="padding: 28px">
+              <h1 style="font-size: 36px" data-i18n="sim_title">
+                12 писем. Реши - фишинг или нет.
+              </h1>
+              <p class="lead" data-i18n="sim_lead">
+                Можно нажать на ссылку в письме - откроется учебная страница. Если введёшь там
+                данные, поймёшь, как это работает, без реального вреда. Данные никуда не
+                отправляются.
+              </p>
+              <div style="display: flex; gap: 24px; margin-top: 20px">
+                <div>
+                  <b style="font-size: 20px">12</b>
+                  <div style="font-size: 12px; color: #a1a1aa" data-i18n="start_scenarios">
+                    сценариев
+                  </div>
+                </div>
+                <div>
+                  <b style="font-size: 20px">~15 мин</b>
+                  <div style="font-size: 12px; color: #a1a1aa" data-i18n="start_time_label">
+                    время
+                  </div>
+                </div>
+                <div>
+                  <b style="font-size: 20px">600 XP</b>
+                  <div style="font-size: 12px; color: #a1a1aa" data-i18n="start_max">максимум</div>
+                </div>
+              </div>
+              <button
+                class="btn"
+                id="startBtn"
+                style="margin-top: 24px; width: 100%; padding: 15px"
+                data-i18n="start_btn"
+              >
+                Начать
+              </button>
+            </div>
+            <div id="gameScreen" style="display: none">
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  margin-bottom: 14px;
+                "
+              >
+                <span id="questionCount" style="font-size: 13px; font-weight: 600; color: #a1a1aa"
+                  >1 / 12</span
+                >
+                <span style="font-size: 13px; color: #a1a1aa"
+                  ><span data-i18n="accuracy_label">Точность:</span>
+                  <b id="accuracyValue" style="color: #fff">-</b> ·
+                  <span data-i18n="streak_label">Серия:</span>
+                  <b id="streakValue" style="color: #fff">0</b></span
+                >
+              </div>
+              <div class="progress" style="margin-bottom: 18px">
+                <div id="progressBar" style="width: 0%"></div>
+              </div>
+              <div class="mail">
+                <div class="mail-head">
+                  <div class="mail-avatar" id="mailAvatar">?</div>
+                  <div style="flex: 1; min-width: 0">
+                    <div
+                      id="mailFrom"
+                      style="font-weight: 700; font-size: 14px; word-break: break-all"
+                    >
+                      -
+                    </div>
+                    <div id="mailSubject" style="font-size: 14px; color: #a1a1aa; margin-top: 2px">
+                      -
+                    </div>
+                  </div>
+                  <span class="badge" id="mailTag" data-i18n="mail_tag">ВХОДЯЩИЕ</span>
+                </div>
+                <div class="mail-body">
+                  <p id="mailBody" style="font-size: 15px; line-height: 1.6">-</p>
+                  <button class="mail-link" id="mailLink">-</button>
+                  <div
+                    style="font-size: 12px; color: #71717a; margin-top: 8px"
+                    data-i18n="mail_hint"
+                  >
+                    Нажми на ссылку, чтобы посмотреть, куда она ведёт. Это безопасно - это тренажёр.
+                  </div>
+                  <div class="choices">
+                    <button id="choicePhishing" data-i18n="choice_phish">Это фишинг</button>
+                    <button id="choiceLegit" data-i18n="choice_legit">Это настоящее</button>
+                  </div>
+                </div>
+              </div>
+              <div id="feedback" class="card" style="display: none; margin-top: 16px">
+                <h3 id="feedbackTitle" data-i18n="feedback_title">Разбор</h3>
+                <p id="feedbackText"></p>
+                <div id="feedbackFlags" style="display: grid; gap: 10px; margin-top: 14px"></div>
+                <button
+                  class="btn"
+                  id="nextBtn"
+                  style="margin-top: 18px; width: 100%"
+                  data-i18n="next_btn"
+                >
+                  Дальше
+                </button>
+              </div>
+            </div>
+            <div
+              id="resultScreen"
+              class="card"
+              style="display: none; text-align: center; padding: 32px"
+            >
+              <h1 style="font-size: 36px" data-i18n="result_title">Готово.</h1>
+              <p class="lead" style="margin: 12px auto 0" data-i18n="result_lead">
+                Вот твой результат. Его уже видит дашборд.
+              </p>
+              <div
+                style="
+                  display: flex;
+                  gap: 16px;
+                  justify-content: center;
+                  margin-top: 24px;
+                  flex-wrap: wrap;
+                "
+              >
+                <div
+                  style="
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    border-radius: 16px;
+                    padding: 16px 20px;
+                    min-width: 140px;
+                  "
+                >
+                  <div style="font-size: 28px; font-weight: 800" id="finalAccuracy">-</div>
+                  <div style="font-size: 12px; color: #a1a1aa" data-i18n="result_accuracy">
+                    точность
+                  </div>
+                </div>
+                <div
+                  style="
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    border-radius: 16px;
+                    padding: 16px 20px;
+                    min-width: 140px;
+                  "
+                >
+                  <div style="font-size: 28px; font-weight: 800" id="finalCorrect">-</div>
+                  <div style="font-size: 12px; color: #a1a1aa" data-i18n="result_correct">
+                    правильных
+                  </div>
+                </div>
+                <div
+                  style="
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    border-radius: 16px;
+                    padding: 16px 20px;
+                    min-width: 140px;
+                  "
+                >
+                  <div style="font-size: 28px; font-weight: 800" id="finalXp">-</div>
+                  <div style="font-size: 12px; color: #a1a1aa" data-i18n="result_xp">получено</div>
+                </div>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  gap: 10px;
+                  justify-content: center;
+                  margin-top: 24px;
+                  flex-wrap: wrap;
+                "
+              >
+                <button class="btn" id="restartBtn" data-i18n="restart_btn">Пройти ещё раз</button>
+                <a class="btn btn-ghost" href="dashboard.html" data-i18n="nav_dashboard">Дашборд</a>
+              </div>
+            </div>
+          </div>
+          <div id="modeOperator" class="mode-panel">
+            <div class="operator-wrap">
+              <div class="operator-panel">
+                <div
+                  style="
+                    background: #fff3cd;
+                    color: #7a5a00;
+                    font-size: 11px;
+                    font-weight: 800;
+                    letter-spacing: 0.05em;
+                    text-align: center;
+                    padding: 8px 10px;
+                    border-radius: 10px;
+                  "
+                  data-i18n="op_sim_badge"
+                >
+                  УЧЕБНАЯ СИМУЛЯЦИЯ - НЕ НАСТОЯЩИЙ ОПЕРАТОР - НЕ ВВОДИ РЕАЛЬНЫЕ ДАННЫЕ
+                </div>
+                <div class="operator-head" style="margin-top: 12px">
+                  <div class="operator-logo">M</div>
+                  <div>
+                    <div style="font-weight: 800; font-size: 16px" data-i18n="op_title">
+                      Проверка номера
+                    </div>
+                    <div style="font-size: 13px; color: #666" data-i18n="op_sub">
+                      Подтвердите, что номер ваш
+                    </div>
+                  </div>
+                </div>
+                <label data-i18n="op_card">Номер карты</label>
+                <input
+                  id="opCard"
+                  inputmode="numeric"
+                  placeholder="0000 0000 0000 0000 - учебный пример"
+                  autocomplete="off"
+                />
+                <label data-i18n="op_cvv">Три цифры сзади (CVV)</label>
+                <input
+                  id="opCvv"
+                  inputmode="numeric"
+                  placeholder="123 - учебный пример"
+                  autocomplete="off"
+                />
+                <button class="btn" id="opBtn" data-i18n="op_btn">Подтвердить</button>
+                <p
+                  style="font-size: 12px; color: #999; text-align: center; margin-top: 12px"
+                  data-i18n="op_note"
+                >
+                  Страница выглядит как настоящая. Это тренажёр. Данные никуда не уходят.
+                </p>
+              </div>
+              <div class="cloud" id="opCloud">
+                <span class="cloud-tag">СТОП</span>
+                <b data-i18n="op_cloud_t">Не набирай - это ловушка</b>
+                <p data-i18n="op_cloud_d">
+                  Ни один мобильный оператор не просит данные банковских услуг, логин или пароли.
+                  Оператор проверяет только код из SMS, который ты сам запросил.
+                </p>
+                <button class="btn" id="opCloudClose" data-i18n="op_cloud_close">
+                  Понял, не ввожу
+                </button>
+              </div>
+            </div>
+          </div>
+          <div id="modeBank" class="mode-panel">
+            <div class="phone">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="phone-status">
+                  <span>9:41</span><span><small>5G</small> ••• 📶 🔋</span>
+                </div>
+                <div class="phone-body">
+                  <div id="viewNotif" class="phone-view active">
+                    <div class="phone-notif" id="bankNotif">
+                      <div class="notif-icon">A</div>
+                      <div style="flex: 1; min-width: 0">
+                        <div
+                          style="
+                            font-weight: 700;
+                            font-size: 13px;
+                            display: flex;
+                            justify-content: space-between;
+                            gap: 8px;
+                          "
+                        >
+                          <span>AGSSV Bank</span
+                          ><span
+                            style="color: #8e8e93; font-weight: 500; font-size: 12px"
+                            data-i18n="bank_now"
+                            >сейчас</span
+                          >
+                        </div>
+                        <div
+                          style="font-size: 13px; color: #333; margin-top: 2px; line-height: 1.4"
+                          data-i18n="bank_notif_text"
+                        >
+                          Ваша карта заблокирована. Подтвердите данные.
+                        </div>
+                      </div>
+                    </div>
+                    <div class="phone-sms" id="bankSms" style="display: none">
+                      <div
+                        style="display: flex; justify-content: space-between; align-items: center"
+                      >
+                        <b style="font-size: 13px">AGSSV Bank</b
+                        ><span style="font-size: 12px; color: #8e8e93">9:41</span>
+                      </div>
+                      <div class="sms-bubble" style="margin-top: 10px" data-i18n="bank_sms_text">
+                        Здравствуйте. Ваша карта временно заблокирована. Для разблокировки перейдите
+                        по ссылке и введите все данные карты.
+                      </div>
+                      <div class="sms-link" id="bankLink" data-i18n="bank_sms_link">
+                        Разблокировать карту
+                      </div>
+                      <div
+                        style="
+                          font-size: 11px;
+                          color: #8e8e93;
+                          margin-top: 10px;
+                          text-align: center;
+                        "
+                        data-i18n="bank_sms_note"
+                      >
+                        Учебная симуляция • AGSSV Bank - выдуманный банк для тренажёра
+                      </div>
+                    </div>
+                    <div class="phone-hint" data-i18n="bank_hint">Нажми на уведомление сверху</div>
+                  </div>
+                  <div id="viewBrowser" class="phone-view">
+                    <div class="browser-bar">
+                      <span>🔒</span><b id="browserDomain">google.com</b><span>•</span
+                      ><span style="color: #666" data-i18n="bank_search_label">Поиск</span>
+                    </div>
+                    <div id="googleState">
+                      <div class="google-box">
+                        <div class="google-logo">
+                          <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span
+                          ><span>e</span>
+                        </div>
+                        <div class="google-search">🔍 <span>AGSSV Bank</span></div>
+                        <div class="google-result" id="googleResult">
+                          <small>https://agssv-bank-secure.com</small>
+                          <b data-i18n="bank_google_title">AGSSV Bank - Официальный сайт</b>
+                          <p data-i18n="bank_google_text">
+                            Вход в личный кабинет. Подтверждение карты и разблокировка. Учебная
+                            копия для тренажёра.
+                          </p>
+                        </div>
+                        <div
+                          style="
+                            font-size: 11px;
+                            color: #8e8e93;
+                            text-align: center;
+                            margin-top: 10px;
+                          "
+                          data-i18n="bank_google_hint"
+                        >
+                          Нажми на результат поиска
+                        </div>
+                      </div>
+                    </div>
+                    <div id="bankFormState" style="display: none">
+                      <div class="bank-form">
+                        <div class="sim-badge" data-i18n="bank_form_badge">
+                          УЧЕБНАЯ СИМУЛЯЦИЯ • ЭТО НЕ НАСТОЯЩИЙ БАНК<br />ДАННЫЕ НИКУДА НЕ
+                          ОТПРАВЛЯЮТСЯ • НЕ ВВОДИ РЕАЛЬНЫЕ ДАННЫЕ
+                        </div>
+                        <div
+                          style="display: flex; align-items: center; gap: 10px; margin-top: 14px"
+                        >
+                          <div class="notif-icon">A</div>
+                          <div>
+                            <b style="font-size: 15px">AGSSV Bank</b>
+                            <div style="font-size: 12px; color: #666" data-i18n="bank_form_sub">
+                              Подтверждение аккаунта • учебный пример
+                            </div>
+                          </div>
+                        </div>
+                        <label data-i18n="bank_card_label">Номер карты - учебный пример</label>
+                        <input
+                          id="bankCard"
+                          inputmode="numeric"
+                          placeholder="0000 0000 0000 0000"
+                          autocomplete="off"
+                        />
+                        <label data-i18n="bank_exp_label">Срок действия</label>
+                        <input id="bankExp" placeholder="12 / 28" autocomplete="off" />
+                        <label data-i18n="bank_cvv_label">Три цифры сзади - учебный пример</label>
+                        <input
+                          id="bankCvv"
+                          inputmode="numeric"
+                          placeholder="123"
+                          autocomplete="off"
+                        />
+                        <button class="btn" id="bankNext" data-i18n="bank_next">
+                          Далее - показать, что будет дальше
+                        </button>
+                        <p
+                          style="font-size: 11px; color: #999; text-align: center; margin-top: 10px"
+                          data-i18n="bank_next_note"
+                        >
+                          Нажав «Далее», ты увидишь учебную демонстрацию. Ничего не отправляется.
+                        </p>
+                      </div>
+                    </div>
+                    <div id="bankSuccess" style="display: none">
+                      <div class="success-box">
+                        <div class="check-circle">
+                          <svg viewBox="0 0 24 24" fill="none">
+                            <path
+                              d="M4 12.5 L9.5 18 L20 6"
+                              stroke="white"
+                              stroke-width="3"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                        </div>
+                        <h3
+                          style="font-size: 18px; margin-top: 14px"
+                          data-i18n="bank_success_title"
+                        >
+                          Спасибо за подтверждение аккаунта
+                        </h3>
+                        <p
+                          style="font-size: 13px; color: #666; margin-top: 8px; line-height: 1.5"
+                          data-i18n="bank_success_text"
+                        >
+                          Учебный пример. В реальности именно в этот момент мошенник получил бы твои
+                          данные.<br />Смотри, что будет дальше.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div id="viewSpam" class="phone-view">
+                    <div
+                      style="
+                        font-size: 12px;
+                        color: #8e8e93;
+                        text-align: center;
+                        margin-bottom: 10px;
+                      "
+                      data-i18n="bank_spam_hint"
+                    >
+                      Сообщения приходят одно за другим...
+                    </div>
+                    <div id="spamList"></div>
+                  </div>
+                  <div id="viewFinal" class="phone-view">
+                    <div class="final-box">
+                      <div style="font-size: 28px">🛡</div>
+                      <h3 data-i18n="final_title">Теперь ты понимаешь,<br />почему нельзя</h3>
+                      <p data-i18n="final_text">
+                        Ты ввёл данные на учебной странице - и «деньги» начали списываться. В
+                        реальности вернуть их почти невозможно.
+                      </p>
+                      <div class="final-list">
+                        <b data-i18n="final_list_title">Банки никогда не просят:</b><br />
+                        <span data-i18n="final_list_1"
+                          >• пароль, CVV и все данные карты по ссылке<br
+                        /></span>
+                        <span data-i18n="final_list_2">• код из SMS по ссылке из SMS<br /></span>
+                        <span data-i18n="final_list_3"
+                          >• перейти по ссылке из SMS для разблокировки</span
+                        >
+                      </div>
+                      <p style="color: #fff; font-weight: 700" data-i18n="final_never">
+                        Даже если очень убедительно - никогда не доверяй.
+                      </p>
+                      <button class="btn" id="bankReset" data-i18n="bank_reset">
+                        Понял, начать заново
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="phone-home"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div class="bottom-nav">
+      <a href="index.html"><span>🏠</span><span data-i18n="nav_home">Главная</span></a
+      ><a href="simulator.html" class="active"
+        ><span>🎯</span><span data-i18n="nav_trainer">Тренажёр</span></a
+      ><a href="dashboard.html"><span>📅</span><span data-i18n="nav_dashboard">Дашборд</span></a>
+    </div>
+    <div id="fakePage" class="fake-overlay" style="display: none">
+      <div class="fake-card">
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <b id="fakeTitle" data-i18n="fake_title">Вход</b
+          ><button id="fakeClose" style="font-size: 20px; line-height: 1">×</button>
+        </div>
+        <p
+          id="fakeDesc"
+          style="color: #a1a1aa; font-size: 14px; margin-top: 8px"
+          data-i18n="fake_desc"
+        >
+          Учебная страница. В реальной жизни именно здесь крадут пароль. Данные никуда не
+          отправляются.
+        </p>
+        <div id="fakeForm">
+          <input
+            id="fakeLogin"
+            type="text"
+            placeholder="Логин или почта - учебный пример"
+            autocomplete="off"
+          />
+          <input
+            id="fakePass"
+            type="password"
+            placeholder="Пароль - учебный пример"
+            autocomplete="off"
+          />
+          <button
+            class="btn"
+            id="fakeSubmit"
+            style="width: 100%; margin-top: 14px"
+            data-i18n="fake_submit"
+          >
+            Войти
+          </button>
+          <p
+            style="font-size: 12px; color: #71717a; margin-top: 10px; text-align: center"
+            data-i18n="fake_note"
+          >
+            Ничего никуда не отправляется. Это тренажёр.
+          </p>
+        </div>
+        <div id="fakeCaught" style="display: none; text-align: center; padding: 10px 0">
+          <div style="font-size: 32px">⚠</div>
+          <h3 style="margin-top: 8px" data-i18n="fake_caught_title">Ты бы отдал пароль</h3>
+          <p style="color: #a1a1aa; font-size: 14px; margin-top: 8px" data-i18n="fake_caught_text">
+            Если бы это был настоящий фишинг, пароль уже был бы у мошенника. Проверяй домен до
+            ввода, а не после.
+          </p>
+          <button
+            class="btn"
+            id="fakeBack"
+            style="width: 100%; margin-top: 16px"
+            data-i18n="fake_back"
+          >
+            Вернуться к письму
+          </button>
+        </div>
+      </div>
+    </div>
+    <footer class="footer">
+      <div class="wrap footer-grid">
+        <span><b>immune</b> - тренировка цифровой привычки</span>
+      </div>
+    </footer>
+    <script src="js/data.js"></script>
+    <script src="js/simulator.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+      document.querySelectorAll('.mode-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.mode-tab').forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          document.querySelectorAll('.mode-panel').forEach((p) => p.classList.remove('active'));
+          const panel = document.getElementById(
+            'mode' + tab.dataset.mode.charAt(0).toUpperCase() + tab.dataset.mode.slice(1)
+          );
+          if (panel) panel.classList.add('active');
+        });
+      });
+      const opCard = document.getElementById('opCard');
+      const opCvv = document.getElementById('opCvv');
+      const opCloud = document.getElementById('opCloud');
+      function showOpCloud() {
+        if (opCloud) opCloud.classList.add('show');
+      }
+      [opCard, opCvv].forEach((inp) => {
+        if (inp)
+          inp.addEventListener('input', () => {
+            if (inp.value.length > 0) showOpCloud();
+          });
+      });
+      const opBtn = document.getElementById('opBtn');
+      if (opBtn)
+        opBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          showOpCloud();
+        });
+      const opClose = document.getElementById('opCloudClose');
+      if (opClose)
+        opClose.addEventListener('click', () => {
+          if (opCloud) opCloud.classList.remove('show');
+          if (opCard) opCard.value = '';
+          if (opCvv) opCvv.value = '';
+        });
+      const bankNotif = document.getElementById('bankNotif');
+      const bankSms = document.getElementById('bankSms');
+      const viewNotif = document.getElementById('viewNotif');
+      const viewBrowser = document.getElementById('viewBrowser');
+      const viewSpam = document.getElementById('viewSpam');
+      const viewFinal = document.getElementById('viewFinal');
+      const browserDomain = document.getElementById('browserDomain');
+      const googleState = document.getElementById('googleState');
+      const bankFormState = document.getElementById('bankFormState');
+      const bankSuccess = document.getElementById('bankSuccess');
+      const spamList = document.getElementById('spamList');
+      function showView(v) {
+        [viewNotif, viewBrowser, viewSpam, viewFinal].forEach((el) => {
+          if (el) el.classList.remove('active');
+        });
+        if (v) v.classList.add('active');
+      }
+      if (bankNotif && bankSms) {
+        bankNotif.addEventListener('click', () => {
+          bankSms.style.display = 'block';
+          setTimeout(() => {
+            bankNotif.classList.add('hide');
+          }, 450);
+          setTimeout(() => {
+            bankNotif.style.display = 'none';
+          }, 1100);
+        });
+      }
+      const bankLink = document.getElementById('bankLink');
+      if (bankLink)
+        bankLink.addEventListener('click', () => {
+          showView(viewBrowser);
+          if (browserDomain) browserDomain.textContent = 'google.com';
+          if (googleState) googleState.style.display = 'block';
+          if (bankFormState) bankFormState.style.display = 'none';
+          if (bankSuccess) bankSuccess.style.display = 'none';
+        });
+      const googleResult = document.getElementById('googleResult');
+      if (googleResult)
+        googleResult.addEventListener('click', () => {
+          if (browserDomain) browserDomain.textContent = 'agssv-bank-secure.com';
+          if (googleState) googleState.style.display = 'none';
+          if (bankFormState) bankFormState.style.display = 'block';
+        });
+      const bankNext = document.getElementById('bankNext');
+      if (bankNext)
+        bankNext.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (bankFormState) bankFormState.style.display = 'none';
+          if (bankSuccess) bankSuccess.style.display = 'block';
+          setTimeout(() => {
+            showView(viewSpam);
+            startSpam();
+          }, 1900);
+        });
+      const spamData = [
+        { amount: '1 250 ₼', left: '18 750 ₼' },
+        { amount: '3 400 ₼', left: '15 350 ₼' },
+        { amount: '890 ₼', left: '14 460 ₼' },
+        { amount: '5 200 ₼', left: '9 260 ₼' },
+        { amount: '2 100 ₼', left: '7 160 ₼' },
+      ];
+      let spamTimer = null;
+      function startSpam() {
+        if (spamList) spamList.innerHTML = '';
+        let i = 0;
+        if (spamTimer) clearInterval(spamTimer);
+        spamTimer = setInterval(() => {
+          if (i >= spamData.length) {
+            clearInterval(spamTimer);
+            setTimeout(() => {
+              showView(viewFinal);
+            }, 1300);
+            return;
+          }
+          const d = spamData[i];
+          const div = document.createElement('div');
+          div.className = 'spam-item';
+          div.innerHTML =
+            '<div class="notif-icon">A</div><div style="flex:1"><div style="font-weight:700;font-size:13px;display:flex;justify-content:space-between"><span>AGSSV Bank</span><span style="color:#8e8e93;font-weight:500;font-size:12px">сейчас</span></div><div style="font-size:13px;color:#333;margin-top:3px;line-height:1.4">С вашего баланса списано ' +
+            d.amount +
+            '. Остаток: ' +
+            d.left +
+            '. Учебная симуляция.</div></div>';
+          if (spamList) spamList.appendChild(div);
+          i++;
+        }, 950);
+      }
+      const bankReset = document.getElementById('bankReset');
+      if (bankReset)
+        bankReset.addEventListener('click', () => {
+          if (spamList) spamList.innerHTML = '';
+          if (bankNotif) {
+            bankNotif.style.display = 'flex';
+            bankNotif.classList.remove('hide');
+          }
+          if (bankSms) bankSms.style.display = 'none';
+          if (googleState) googleState.style.display = 'block';
+          if (bankFormState) bankFormState.style.display = 'none';
+          if (bankSuccess) bankSuccess.style.display = 'none';
+          const bc = document.getElementById('bankCard');
+          if (bc) bc.value = '';
+          const be = document.getElementById('bankExp');
+          if (be) be.value = '';
+          const bv = document.getElementById('bankCvv');
+          if (bv) bv.value = '';
+          showView(viewNotif);
+        });
+    </script>
+  </body>
+</html>

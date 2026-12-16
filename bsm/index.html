@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>immune - Научись не попадаться</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="bg-pattern" aria-hidden="true">
+      <div class="bg-track">
+        <span>IMMUNE</span><span>PHISHING</span><span>CYBER</span><span>PASSWORD</span
+        ><span>SECURE</span><span>FAKE LINK</span><span>HACKER</span><span>IMMUNE</span
+        ><span>PHISHING</span><span>CYBER</span><span>PASSWORD</span><span>SECURE</span
+        ><span>FAKE LINK</span><span>HACKER</span><span>IMMUNE</span><span>PHISHING</span
+        ><span>CYBER</span><span>PASSWORD</span><span>SECURE</span><span>FAKE LINK</span
+        ><span>HACKER</span>
+      </div>
+      <div class="bg-track track2">
+        <span>CYBER</span><span>SECURE</span><span>IMMUNE</span><span>FAKE LINK</span
+        ><span>PHISHING</span><span>PASSWORD</span><span>HACKER</span><span>CYBER</span
+        ><span>SECURE</span><span>IMMUNE</span><span>FAKE LINK</span><span>PHISHING</span
+        ><span>PASSWORD</span><span>HACKER</span><span>CYBER</span><span>SECURE</span
+        ><span>IMMUNE</span><span>FAKE LINK</span><span>PHISHING</span><span>PASSWORD</span
+        ><span>HACKER</span>
+      </div>
+    </div>
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="logo" href="#" id="logoBtn">immune</a>
+        <nav>
+          <a href="index.html" class="active" data-i18n="nav_home">Главная</a
+          ><a href="detector.html" data-i18n="nav_detector">Детектор</a
+          ><a href="simulator.html" data-i18n="nav_trainer">Тренажёр</a
+          ><a href="password.html" data-i18n="nav_password">Пароли</a
+          ><a href="dashboard.html" data-i18n="nav_dashboard">Дашборд</a
+          ><a href="method.html" data-i18n="nav_research">Исследование</a>
+        </nav>
+        <div class="top-actions">
+          <div class="lang">
+            <button>AZ</button><button class="active">RU</button><button>EN</button>
+          </div>
+          <a class="btn btn-small" href="simulator.html" data-i18n="start">Начать</a
+          ><button class="burger" id="burgerBtn">☰</button>
+        </div>
+      </div>
+    </header>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html" class="active" data-i18n="nav_home">Главная</a
+      ><a href="detector.html" data-i18n="nav_detector">Детектор</a
+      ><a href="simulator.html" data-i18n="nav_trainer">Тренажёр</a
+      ><a href="password.html" data-i18n="nav_password">Пароли</a
+      ><a href="dashboard.html" data-i18n="nav_dashboard">Дашборд</a
+      ><a href="method.html" data-i18n="nav_research">Исследование</a>
+    </div>
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <h1 data-i18n="hero_title">Научись не попадаться.</h1>
+          <p class="lead" data-i18n="hero_lead">
+            10000 сценариев, проверка ссылок и паролей. 15 минут, и ты видишь фишинг сразу, а не
+            после того как ввёл пароль.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="simulator.html" data-i18n="hero_train">Начать тренировку</a
+            ><a class="btn btn-ghost" href="detector.html" data-i18n="hero_check"
+              >Проверить ссылку</a
+            >
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="wrap">
+          <h2 data-i18n="how_title">Как это работает</h2>
+          <div class="grid-3" style="margin-top: 16px">
+            <div class="card">
+              <b data-i18n="how_1_t">Сначала смотри домен.</b>
+              <p data-i18n="how_1_d">Настоящий домен всегда самый правый. Всё слева, поддомены.</p>
+            </div>
+            <div class="card">
+              <b data-i18n="how_2_t">Потом тон.</b>
+              <p data-i18n="how_2_d">
+                Паника, срочность и подарки, это не информация, это давление.
+              </p>
+            </div>
+            <div class="card">
+              <b data-i18n="how_3_t">Потом действие.</b>
+              <p data-i18n="how_3_d">Никто не просит пароль, карту и код по ссылке из письма.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section style="margin-top: 32px">
+        <div class="wrap">
+          <h2>Режимы тренировки</h2>
+          <div class="chips" style="margin-top: 12px">
+            <a class="chip" href="simulator.html" data-i18n="mode_emails">Письма</a
+            ><a class="chip" href="simulator.html" data-i18n="mode_operator">Оператор</a
+            ><a class="chip" href="simulator.html" data-i18n="mode_bank">Банк в телефоне</a>
+          </div>
+          <div class="card" style="margin-top: 16px">
+            <b>Что внутри тренажёра</b>
+            <p>
+              Каждый сценарий генерируется заново. Ты решаешь, фишинг это или нет, а потом видишь
+              разбор, где именно была ловушка.
+            </p>
+            <a class="btn" href="simulator.html" style="margin-top: 8px; display: inline-block"
+              >Открыть тренажёр</a
+            >
+          </div>
+        </div>
+      </section>
+      <section style="margin-top: 32px">
+        <div class="wrap">
+          <h2>Частые ловушки</h2>
+          <div style="display: grid; gap: 10px; margin-top: 12px">
+            <div class="acc-item">
+              <div class="acc-head"><span>Фейковый домен</span><span>+</span></div>
+              <div class="acc-body">
+                agssv-bank-secure.com выглядит как банк, но настоящий домен другой. Проверяй самый
+                правый домен, а не красивое слово слева.
+              </div>
+            </div>
+            <div class="acc-item">
+              <div class="acc-head"><span>Срочность</span><span>+</span></div>
+              <div class="acc-body">
+                Аккаунт будет заблокирован через 2 часа. Это давление, чтобы ты не успел подумать.
+              </div>
+            </div>
+            <div class="acc-item">
+              <div class="acc-head"><span>Просьба ввести код</span><span>+</span></div>
+              <div class="acc-body">
+                Банк и оператор никогда не просят код, пароль и CVV по ссылке из сообщения.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div class="bottom-nav">
+      <a href="index.html" class="active"
+        ><span>🏠</span><span data-i18n="nav_home">Главная</span></a
+      ><a href="simulator.html"><span>🎯</span><span data-i18n="nav_trainer">Тренажёр</span></a
+      ><a href="dashboard.html"><span>📅</span><span data-i18n="nav_dashboard">Дашборд</span></a>
+    </div>
+    <footer class="footer">
+      <div class="wrap footer-grid">
+        <span><b>immune</b>, тренировка цифровой привычки</span
+        ><span>Учебная симуляция. Никакие данные никуда не отправляются.</span>
+      </div>
+    </footer>
+    <div class="app-modal" id="appModal">
+      <div class="app-modal-card" style="position: relative">
+        <button class="app-close" id="appClose">×</button>
+        <div style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #38bdf8">
+          СКОРО, IMMUNE APP
+        </div>
+        <h3>Мы создаём приложение immune</h3>
+        <p>
+          Та же тренировка, но в твоём кармане и на рабочем столе. Ежедневный тренажёр,
+          уведомления-ловушки, календарь привычки и проверка ссылок в один клик.
+        </p>
+        <div class="platforms">
+          <div class="platform">
+            <svg viewBox="0 0 24 24" fill="#3ddc84">
+              <path
+                d="M6 9h12v10H6zM8 7l-1.5-2.5L7.7 4 9 6.5h6L16.3 4l1.2.5L16 7zM8 5.5h8V7H8z"
+              /></svg
+            ><b>Android</b><span>Скоро в 【entity-Google Play¦canonical_name=Google Play】</span>
+          </div>
+          <div class="platform">
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="3" width="9" height="9" fill="#00a2ed" />
+              <rect x="13" y="3" width="9" height="9" fill="#00a2ed" />
+              <rect x="2" y="13" width="9" height="9" fill="#00a2ed" />
+              <rect x="13" y="13" width="9" height="9" fill="#00a2ed" /></svg
+            ><b>Windows PC</b><span>Приложение для ПК</span>
+          </div>
+        </div>
+        <button class="btn" id="appModalGo" style="width: 100%; margin-top: 20px">
+          Хочу приложение, начать тренировку
+        </button>
+      </div>
+    </div>
+    <script src="js/app.js"></script>
+  </body>
+</html>
